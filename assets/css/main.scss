@@ -767,8 +767,11 @@
 		color: palette(accent1, fg-bold);
 		cursor: pointer;
 		display: inline-block;
+		font-family: inherit;
+		font-size: inherit;
 		font-weight: font(weight-bold);
 		height: size(element-height);
+		letter-spacing: inherit;
 		line-height: size(element-height);
 		padding: 0 2em;
 		text-align: center;
@@ -787,6 +790,23 @@
 			display: block;
 			margin: 0 0 (size(element-margin) * 0.5) 0;
 			width: 100%;
+		}
+
+		&.outline {
+			background-color: transparent;
+			box-shadow: inset 0 0 0 2px palette(header, fg-light);
+			color: palette(header, fg-bold);
+			height: 2em;
+			line-height: 1.95em;
+			padding: 0 1em;
+
+			&:hover {
+				background-color: color.adjust(palette(header, fg-light), $alpha: -0.75);
+			}
+
+			&:active {
+				background-color: color.adjust(palette(header, fg-light), $alpha: -0.5);
+			}
 		}
 
 		&.small {
@@ -939,23 +959,6 @@
 						position: relative;
 					}
 				}
-			}
-		}
-
-		input[type="submit"],
-		input[type="reset"],
-		input[type="button"],
-		.button {
-			background-color: transparent;
-			box-shadow: inset 0 0 0 2px palette(header, fg-light);
-			color: palette(header, fg-bold);
-
-			&:hover {
-				background-color: color.adjust(palette(header, fg-light), $alpha: -0.75);
-			}
-
-			&:active {
-				background-color: color.adjust(palette(header, fg-light), $alpha: -0.5);
 			}
 		}
 
@@ -1249,8 +1252,26 @@
 
 /* Map */
 	#map {
-		width: 100%;
+		align-items: center;
+		background: palette(header, bg);
+		color: palette(header, fg);
+		display: flex;
+		flex-direction: column;
 		height: 400px;
+		justify-content: center;
+		padding: 1em;
+		text-align: center;
+		width: 100%;
+
+		&.loaded {
+			padding: 0;
+		}
+
+		iframe {
+			border: 0;
+			height: 100%;
+			width: 100%;
+		}
 	}
 
 /* Wide */

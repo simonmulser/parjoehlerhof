@@ -73,6 +73,22 @@
 					$('#navButton, #navPanel, #page-wrapper')
 						.css('transition', 'none');
 
+		// Map.
+		// Loads Google Maps only on request.
+			$('#map button').on('click', function() {
+
+				var $map = $('#map');
+
+				$('<iframe allowfullscreen tabindex="0"></iframe>')
+					.attr({
+						src: $map.data('src'),
+						title: $map.data('title')
+					})
+					.appendTo($map.empty().addClass('loaded'))
+					.trigger('focus');
+
+			});
+
 		// Header.
 		// If the header is using "alt" styling and #banner is present, use scrollwatch
 		// to revert it back to normal styling once the user scrolls past the banner.
