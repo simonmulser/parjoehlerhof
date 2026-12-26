@@ -7,7 +7,7 @@ var gulp = require("gulp"),
   clean = require("gulp-clean"),
   joinPath = require("path").join,
   filter = require("gulp-filter");
-(rev = require("gulp-rev")),
+(rev = require("gulp-rev").default),
   (revReplace = require("gulp-rev-replace")),
   (cleanCSS = require("gulp-clean-css")),
   ({ pipeline } = require("stream")),
@@ -63,7 +63,7 @@ gulp.task(
     const scssFilter = filter("**/*.scss", { restore: true });
 
     return gulp
-      .src(joinPath(paths.css, "**/*"), { encoding: false })
+      .src(joinPath(paths.css, "**/*.*"), { encoding: false })
       .pipe(scssFilter)
       .pipe(sass().on("error", sass.logError))
       .pipe(scssFilter.restore)
