@@ -15,7 +15,6 @@ var gulp = require("gulp"),
 
 var paths = {
   templates: "./templates",
-  sass: "./assets/sass",
   css: "./assets/css",
   defaultskin: "./assets/default-skin",
   js: "./assets/js",
@@ -161,8 +160,8 @@ gulp.task(
 gulp.task("build", (task.build = gulp.series(task.clean, task.default)));
 
 gulp.task("watch", function() {
-  gulp.watch(joinPath(paths.templates, "**/*.html"), gulp.series("pages"));
-  gulp.watch(joinPath(paths.sass, "**/*.scss"), gulp.series("css"));
-  gulp.watch(joinPath(paths.languages, "**/*.yaml"), gulp.series("pages"));
+  gulp.watch(joinPath(paths.templates, "**/*.html"), gulp.series("pages", "revReplace"));
+  gulp.watch(joinPath(paths.css, "**/*.scss"), gulp.series("css", "pages", "revReplace"));
+  gulp.watch(joinPath(paths.languages, "**/*.yaml"), gulp.series("pages", "revReplace"));
   gulp.watch(joinPath(paths.js, "**/*.js"), gulp.series("js"));
 });
