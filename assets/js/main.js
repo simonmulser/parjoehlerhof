@@ -1,116 +1,123 @@
 /*
-	Alpha by HTML5 UP
+	Based on Alpha by HTML5 UP
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 */
 
-(function($) {
+(function() {
 
-	skel.breakpoints({
-		wide: '(max-width: 1680px)',
-		normal: '(max-width: 1280px)',
-		narrow: '(max-width: 980px)',
-		narrower: '(max-width: 840px)',
-		mobile: '(max-width: 736px)',
-		mobilep: '(max-width: 480px)'
-	});
+	var body = document.body,
+		header = document.getElementById('header'),
+		banner = document.getElementById('banner');
 
-	$(function() {
+	// Header.
+	// Transparent on top of the banner, solid once half of the banner is scrolled away.
 
-		var	$window = $(window),
-			$body = $('body'),
-			$header = $('#header'),
-			$banner = $('#banner');
+		function updateHeader() {
 
-		// Fix: Placeholder polyfill.
-			$('form').placeholder();
+			if (window.scrollY > banner.offsetHeight / 2)
+				header.classList.remove('alt');
+			else
+				header.classList.add('alt', 'reveal');
 
-		// Prioritize "important" elements on narrower.
-			skel.on('+narrower -narrower', function() {
-				$.prioritize(
-					'.important\\28 narrower\\29',
-					skel.breakpoint('narrower').active
-				);
-			});
+		}
 
-		// Dropdowns.
-			$('#nav > ul').dropotron({
-				alignment: 'right'
-			});
+		window.addEventListener('scroll', updateHeader, { passive: true });
+		window.addEventListener('resize', updateHeader);
+		updateHeader();
 
-		// Off-Canvas Navigation.
+	// Mobile menu.
+	// Holds the same links as the header. CSS shows it on narrow screens only.
 
-			// Navigation Button.
-				$(
-					'<div id="navButton">' +
-						'<a href="#navPanel" class="toggle" aria-label="' + (document.documentElement.lang === 'it' ? 'Menu' : 'Menü') + '"></a>' +
-					'</div>'
-				)
-					.appendTo($body);
+		var button = document.createElement('div'),
+			toggle = document.createElement('a'),
+			panel = document.createElement('div'),
+			nav = document.createElement('nav'),
+			touchStart = null;
 
-			// Navigation Panel.
-				$(
-					'<div id="navPanel">' +
-						'<nav>' +
-							$('#nav').navList() +
-						'</nav>' +
-					'</div>'
-				)
-					.appendTo($body)
-					.panel({
-						delay: 500,
-						hideOnClick: true,
-						hideOnSwipe: true,
-						resetScroll: true,
-						resetForms: true,
-						side: 'left',
-						target: $body,
-						visibleClass: 'navPanel-visible'
-					});
+		button.id = 'navButton';
+		toggle.className = 'toggle';
+		toggle.href = '#navPanel';
+		toggle.setAttribute('aria-label', document.documentElement.lang === 'it' ? 'Menu' : 'Menü');
+		button.appendChild(toggle);
 
-			// Fix: Remove navPanel transitions on WP<10 (poor/buggy performance).
-				if (skel.vars.os == 'wp' && skel.vars.osVersion < 10)
-					$('#navButton, #navPanel, #page-wrapper')
-						.css('transition', 'none');
+		panel.id = 'navPanel';
+		panel.appendChild(nav);
 
-		// Map.
-		// Loads Google Maps only on request.
-			$('#map button').on('click', function() {
+		document.querySelectorAll('#nav a').forEach(function(link) {
 
-				var $map = $('#map');
+			var copy = document.createElement('a');
 
-				$('<iframe allowfullscreen tabindex="0"></iframe>')
-					.attr({
-						src: $map.data('src'),
-						title: $map.data('title')
-					})
-					.appendTo($map.empty().addClass('loaded'))
-					.trigger('focus');
+			copy.className = 'link';
+			copy.href = link.getAttribute('href');
+			copy.textContent = link.textContent;
+			nav.appendChild(copy);
 
-			});
+		});
 
-		// Header.
-		// If the header is using "alt" styling and #banner is present, use scrollwatch
-		// to revert it back to normal styling once the user scrolls past the banner.
-		// Note: This is disabled on mobile devices.
-			if (!skel.vars.mobile
-			&&	$header.hasClass('alt')
-			&&	$banner.length > 0) {
+		body.appendChild(button);
+		body.appendChild(panel);
 
-				$window.on('load', function() {
+		function closeMenu() {
+			body.classList.remove('navPanel-visible');
+		}
 
-					$banner.scrollwatch({
-						delay:		0,
-						range:		0.5,
-						anchor:		'top',
-						on:			function() { $header.addClass('alt reveal'); },
-						off:		function() { $header.removeClass('alt'); }
-					});
+		toggle.addEventListener('click', function(event) {
+			event.preventDefault();
+			body.classList.add('navPanel-visible');
+		});
 
-				});
+		// While the menu is open, a tap outside only closes it.
+		// Safari on iOS needs touchend, as it sends no click for plain text and images.
+			function closeFromOutside(event) {
+
+				if (!body.classList.contains('navPanel-visible') || panel.contains(event.target))
+					return;
+
+				event.preventDefault();
+				event.stopPropagation();
+				closeMenu();
 
 			}
 
-	});
+			document.addEventListener('click', closeFromOutside, true);
+			document.addEventListener('touchend', closeFromOutside, { capture: true, passive: false });
 
-})(jQuery);
+		nav.addEventListener('click', closeMenu);
+
+		// Swipe left to close.
+			panel.addEventListener('touchstart', function(event) {
+				touchStart = event.touches[0];
+			}, { passive: true });
+
+			panel.addEventListener('touchmove', function(event) {
+
+				var touch = event.touches[0];
+
+				if (touchStart.pageX - touch.pageX > 50 && Math.abs(touchStart.pageY - touch.pageY) < 20)
+					closeMenu();
+
+			}, { passive: true });
+
+	// Map.
+	// Loads Google Maps only on request.
+
+		var map = document.getElementById('map');
+
+		if (map)
+			map.querySelector('button').addEventListener('click', function() {
+
+				var frame = document.createElement('iframe');
+
+				frame.allowFullscreen = true;
+				frame.tabIndex = 0;
+				frame.src = map.dataset.src;
+				frame.title = map.dataset.title;
+
+				map.replaceChildren(frame);
+				map.classList.add('loaded');
+				frame.focus();
+
+			});
+
+})();
