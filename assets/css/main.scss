@@ -1250,8 +1250,30 @@
 
 /* Map */
 	#map {
-		width: 100%;
+		align-items: center;
+		background: _palette(border2-bg);
+		display: flex;
+		flex-direction: column;
 		height: 400px;
+		justify-content: center;
+		padding: 1em;
+		text-align: center;
+		width: 100%;
+
+		button {
+			font-family: inherit;
+			font-size: inherit;
+		}
+
+		&.loaded {
+			padding: 0;
+		}
+
+		iframe {
+			border: 0;
+			height: 100%;
+			width: 100%;
+		}
 	}
 
 /* Wide */
