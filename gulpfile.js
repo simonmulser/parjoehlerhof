@@ -94,7 +94,7 @@ gulp.task(
       .pipe(sass().on("error", sass.logError))
       .pipe(scssFilter.restore)
       .pipe(cssFilter)
-      .pipe(cleanCSS())
+      .pipe(cleanCSS({ rebase: false }))
       .pipe(rev())
       .pipe(cssFilter.restore)
       .pipe(gulp.dest(joinPath(paths.dist, "/assets/css")))
