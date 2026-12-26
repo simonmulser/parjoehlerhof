@@ -12,7 +12,7 @@ var gulp = require("gulp"),
 (rev = require("gulp-rev")),
   (revReplace = require("gulp-rev-replace")),
   (cleanCSS = require("gulp-clean-css")),
-  (pump = require("pump")),
+  ({ pipeline } = require("stream")),
   (uglify = require("gulp-uglify"));
 
 var paths = {
@@ -89,7 +89,7 @@ gulp.task(
     const scssFilter = filter("**/*.scss", { restore: true });
 
     return gulp
-      .src(joinPath(paths.css, "**/*"))
+      .src(joinPath(paths.css, "**/*"), { encoding: false })
       .pipe(scssFilter)
       .pipe(sass().on("error", sass.logError))
       .pipe(scssFilter.restore)
@@ -119,7 +119,7 @@ gulp.task(
   "images",
   (task.images = function() {
     return gulp
-      .src(joinPath(paths.images, "**/*"))
+      .src(joinPath(paths.images, "**/*"), { encoding: false })
       .pipe(gulp.dest(joinPath(paths.dist, "images")));
   })
 );
@@ -128,18 +128,16 @@ gulp.task(
   "favicon",
   (task.favicon = function() {
     return gulp
-      .src(joinPath(paths.favicon, "**/*"))
+      .src(joinPath(paths.favicon, "**/*"), { encoding: false })
       .pipe(gulp.dest(paths.dist));
   })
 );
 
 gulp.task("js", function(cb) {
-  pump(
-    [
-      gulp.src(joinPath(paths.js, "**/*.js")),
-      uglify(),
-      gulp.dest(joinPath(paths.dist, paths.js))
-    ],
+  pipeline(
+    gulp.src(joinPath(paths.js, "**/*.js")),
+    uglify(),
+    gulp.dest(joinPath(paths.dist, paths.js)),
     cb
   );
 });
@@ -148,7 +146,7 @@ gulp.task(
   "fonts",
   (task.fonts = function() {
     return gulp
-      .src(joinPath(paths.fonts, "**/*"))
+      .src(joinPath(paths.fonts, "**/*"), { encoding: false })
       .pipe(gulp.dest(joinPath(paths.dist, paths.fonts)));
   })
 );
