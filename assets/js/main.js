@@ -43,7 +43,7 @@
 			// Navigation Button.
 				$(
 					'<div id="navButton">' +
-						'<a href="#navPanel" class="toggle"></a>' +
+						'<a href="#navPanel" class="toggle" aria-label="' + (document.documentElement.lang === 'it' ? 'Menu' : 'Menü') + '"></a>' +
 					'</div>'
 				)
 					.appendTo($body);
