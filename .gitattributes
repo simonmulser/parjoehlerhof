@@ -1,0 +1,5 @@
+# Unix line endings for all text files
+* text=auto eol=lf
+
+# Keep the old site copies as they are
+backup/** -text
