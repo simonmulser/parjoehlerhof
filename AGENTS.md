@@ -4,7 +4,7 @@ Static site in German and Italian, built with gulp.
 
 ## Build and deploy
 
-- Use Yarn 1.x (`npm install -g yarn`). Run `yarn install` after every pull: with outdated packages, the build can finish without producing any CSS.
+- Use Yarn 1.x (`npm install -g yarn`). Run `yarn install` after every pull, because outdated packages can break the build.
 - Build with `npx gulp`. The output goes to `dist/`, which is not committed.
 - Do not commit `yarn.lock` changes that only rewrite download URLs.
 - Netlify builds a preview for every pull request. Merging to `master` publishes the live site.
@@ -26,12 +26,11 @@ Static site in German and Italian, built with gulp.
 
 ## gulpfile.js
 
-- Keep `rebase: false` in `cleanCSS`, or the photo gallery icons are not found.
-- Keep `encoding: false` for images, icons and fonts, or gulp 5 damages them without an error.
-- Run `revReplace` after every `pages` or `css` task, or the pages lose their styles (CSS file names contain a hash).
+- Keep `encoding: false` in the `images`, `favicon`, `fonts` and `css` tasks, or gulp 5 damages the images and fonts without an error.
+- CSS file names contain a hash. After a CSS change, run `css`, `pages` and `revReplace` in that order. After a page change, run `pages` and `revReplace`. Otherwise the pages lose their styles or keep the old ones.
 
 ## Before merging
 
-- If a change should not affect the site, `dist/` must be identical before and after.
+- If a change should not affect the site, `dist/` must be identical before and after. Compare with `npx gulp build`, because `npx gulp` leaves old CSS files behind.
 - Check the pages in a browser, in both languages, on mobile and desktop. Lighthouse does not notice missing icons.
 - Run Lighthouse. On Netlify previews, ignore the lower SEO and Best Practices scores, which Netlify causes.
