@@ -56,26 +56,26 @@ gulp.task(
   })
 );
 
-gulp.task(
-  "css",
-  (task.sass = function() {
-    const cssFilter = filter("**/*.css", { restore: true });
-    const scssFilter = filter("**/*.scss", { restore: true });
+gulp.task("css", function(cb) {
+  const cssFilter = filter("**/*.css", { restore: true });
+  const scssFilter = filter("**/*.scss", { restore: true });
 
-    return gulp
-      .src(joinPath(paths.css, "**/*.*"), { encoding: false })
-      .pipe(scssFilter)
-      .pipe(sass().on("error", sass.logError))
-      .pipe(scssFilter.restore)
-      .pipe(cssFilter)
-      .pipe(cleanCSS({ rebase: false }))
-      .pipe(rev())
-      .pipe(cssFilter.restore)
-      .pipe(gulp.dest(joinPath(paths.dist, "/assets/css")))
-      .pipe(rev.manifest())
-      .pipe(gulp.dest(paths.dist));
-  })
-);
+  // pipeline passes errors to gulp, so a Sass error fails the build.
+  pipeline(
+    gulp.src(joinPath(paths.css, "**/*.*"), { encoding: false }),
+    scssFilter,
+    sass(),
+    scssFilter.restore,
+    cssFilter,
+    cleanCSS({ rebase: false }),
+    rev(),
+    cssFilter.restore,
+    gulp.dest(joinPath(paths.dist, "/assets/css")),
+    rev.manifest(),
+    gulp.dest(paths.dist),
+    cb
+  );
+});
 
 gulp.task(
   "revReplace",
