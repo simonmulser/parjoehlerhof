@@ -145,15 +145,6 @@ gulp.task("js", function(cb) {
 });
 
 gulp.task(
-  "htc",
-  (task.htc = function() {
-    return gulp
-      .src(joinPath(paths.js, "**/*.htc"))
-      .pipe(gulp.dest(joinPath(paths.dist, paths.js)));
-  })
-);
-
-gulp.task(
   "fonts",
   (task.fonts = function() {
     return gulp
@@ -189,7 +180,6 @@ gulp.task(
     "images",
     "favicon",
     "js",
-    "htc",
     "fonts",
     "revReplace",
     "redirects"
