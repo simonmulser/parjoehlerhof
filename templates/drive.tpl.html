@@ -42,7 +42,10 @@
                 </div>
                 <h3>${{ drive.map }}$</h3>
                 <div id="map" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2739.6131782938846!2d11.514511315382334!3d46.63440366261928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x477809625c0ee303%3A0x82b7ff182f8b8a6e!2sParj%C3%B6hlerhof!5e0!3m2!1sen!2sat!4v1490093957132" data-title="${{ drive.map_title }}$">
-                    <p>${{ drive.map_note }}$</p>
+                    <p>
+                        ${{ drive.map_note }}$
+                        <a href="imprint#google-maps">${{ drive.map_privacy }}$</a>
+                    </p>
                     <button type="button" class="button outline">${{ drive.map_load }}$</button>
                     <noscript>
                         <a href="https://www.google.com/maps/search/?api=1&amp;query=46.6344037,11.5145113">Google Maps</a>
