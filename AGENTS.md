@@ -23,10 +23,15 @@ Static site in German and Italian, built with gulp.
 - Keep `rebase: false` in `cleanCSS`. Without it, the photo gallery icons are not found.
 - In Sass, use `@use` and the `sass:*` modules, not `@import` or global functions like `mix()`. Names starting with `_` or `-` are private to their file.
 - CSS file names contain a hash. Run `revReplace` after every `pages` or `css` task, or the pages lose their styles.
+- Define shared styles once. Buttons are in the "Button" section of `main.scss`, with variants such as `.button.outline`. Do not restyle them per page.
+- Do not load anything from other companies without a click, such as maps or videos. See the map in `drive.tpl.html`.
+- Export images for the web without Photoshop metadata, but keep the photographer's credit.
+- Keep `encoding: false` in `gulpfile.js` for images, icons and fonts. Without it, gulp 5 damages the files without an error.
 - Use Unix line endings (LF).
 
 ## Before merging
 
+- After pulling, run `yarn install` before building. With outdated packages, the build can finish without producing any CSS.
 - For changes that should not affect the site, compare `dist/` before and after. It should be identical.
 - Check the pages in a browser, in both languages, on mobile and desktop. Lighthouse does not notice missing icons.
 - Run Lighthouse. On Netlify previews, ignore the lower SEO and Best Practices scores: Netlify blocks previews from search engines and adds a toolbar.
