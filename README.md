@@ -4,8 +4,9 @@ The website of the Parjöhlerhof in Villanders: <https://www.parjoehlerhof.it>
 
 ## How to build the website
 
-1) Run `yarn install`
-2) Run `npx gulp`. The result is in `dist/`.
+1) Install Yarn 1.x if you do not have it: `npm install -g yarn`
+2) Run `yarn install`
+3) Run `npx gulp`. The result is in `dist/`.
 
 ## How to deploy the website
 
