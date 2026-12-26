@@ -4,34 +4,34 @@ Static site in German and Italian, built with gulp.
 
 ## Build and deploy
 
-- Install with `yarn install`, build with `npx gulp`. The output goes to `dist/`, which is not committed.
-- Use Yarn 1.x (`npm install -g yarn`). Do not commit `yarn.lock` changes that only rewrite download URLs.
+- Use Yarn 1.x (`npm install -g yarn`). Run `yarn install` after every pull: with outdated packages, the build can finish without producing any CSS.
+- Build with `npx gulp`. The output goes to `dist/`, which is not committed.
+- Do not commit `yarn.lock` changes that only rewrite download URLs.
 - Netlify builds a preview for every pull request. Merging to `master` publishes the live site.
 - Keep each pull request to one topic.
 
-## Where things are
+## Content
 
 - Pages are in `templates/`, texts in `languages/de` and `languages/it`. Always update both languages.
 - The imprint stays in German for legal reasons. Do not translate or reword it.
 - `backup/` holds old copies of the site. Do not edit it.
+- Give images `width` and `height`, so the page does not shift. Remove Photoshop metadata, but keep the photographer's credit.
+- Load nothing from other companies without a click, such as maps or videos (see `drive.tpl.html`). Do not add Google Fonts or Font Awesome: fonts are self-hosted, Latin characters only.
 
-## Pitfalls
+## Styles
 
-- Load `main.css` in the head. At the end of the body, the page jumps while loading.
-- Give images `width` and `height`, so the page does not shift when they load.
-- Fonts are self-hosted and cover Latin characters only. Do not add Google Fonts or Font Awesome.
-- Keep `rebase: false` in `cleanCSS`. Without it, the photo gallery icons are not found.
+- Load `main.css` in the head, or the page jumps while loading.
+- Define shared styles once, not per page. Buttons are in the "Button" section of `main.scss`, with variants such as `.button.outline`.
 - In Sass, use `@use` and the `sass:*` modules, not `@import` or global functions like `mix()`. Names starting with `_` or `-` are private to their file.
-- CSS file names contain a hash. Run `revReplace` after every `pages` or `css` task, or the pages lose their styles.
-- Define shared styles once. Buttons are in the "Button" section of `main.scss`, with variants such as `.button.outline`. Do not restyle them per page.
-- Do not load anything from other companies without a click, such as maps or videos. See the map in `drive.tpl.html`.
-- Export images for the web without Photoshop metadata, but keep the photographer's credit.
-- Keep `encoding: false` in `gulpfile.js` for images, icons and fonts. Without it, gulp 5 damages the files without an error.
-- Use Unix line endings (LF).
+
+## gulpfile.js
+
+- Keep `rebase: false` in `cleanCSS`, or the photo gallery icons are not found.
+- Keep `encoding: false` for images, icons and fonts, or gulp 5 damages them without an error.
+- Run `revReplace` after every `pages` or `css` task, or the pages lose their styles (CSS file names contain a hash).
 
 ## Before merging
 
-- After pulling, run `yarn install` before building. With outdated packages, the build can finish without producing any CSS.
-- For changes that should not affect the site, compare `dist/` before and after. It should be identical.
+- If a change should not affect the site, `dist/` must be identical before and after.
 - Check the pages in a browser, in both languages, on mobile and desktop. Lighthouse does not notice missing icons.
-- Run Lighthouse. On Netlify previews, ignore the lower SEO and Best Practices scores: Netlify blocks previews from search engines and adds a toolbar.
+- Run Lighthouse. On Netlify previews, ignore the lower SEO and Best Practices scores, which Netlify causes.
