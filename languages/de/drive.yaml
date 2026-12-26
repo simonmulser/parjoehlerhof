@@ -6,7 +6,8 @@ description: Beschreibung
 description_text: Am besten erreichen Sie uns über die Autobahn A22. Sie verlassen diese an der Ausfahrt Klausen und biegen anschließend am Kreisverkehr zunächst nach rechts und nach etwa 250 Metern nach links Richtung Klausen-Bozen ab. Folgen Sie nun der Brennerstaatsstraße in südliche Richtung und fahren Sie dann nach ungefähr zwei Kilometern bei Klausen rechts Richtung Villanders ab. Im Dorfzentrum angekommen, folgen Sie der Beschilderung „Villanderer Alm“, bis Sie nach etwa vier Kilometern unsere Einfahrt auf der linken Straßenseite sehen. Biegen Sie ein und folgen Sie dem Straßenverlauf weitere zwei Kilometer. Unseren Parjöhlerhof sehen Sie dann auf der rechten Straßenseite.
 map: Karte
 map_title: Karte mit dem Standort des Parjöhlerhofs
-map_note: Die Karte kommt von Google Maps. Beim Laden werden Daten an Google übertragen.
+map_note: Die Karte kommt von Google Maps. Beim Laden werden Daten an Google übertragen
+map_privacy: Mehr zum Datenschutz
 map_load: Karte laden
 latitude: Breitengrad
 longitude: Längengrad
