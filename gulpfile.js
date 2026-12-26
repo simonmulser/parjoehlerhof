@@ -5,9 +5,7 @@ var gulp = require("gulp"),
   rename = require("gulp-rename"),
   i18n = require("gulp-html-i18n"),
   clean = require("gulp-clean"),
-  deleteLines = require("gulp-delete-lines"),
-  merge = require("merge-stream"),
-  joinPath = require("path.join"),
+  joinPath = require("path").join,
   filter = require("gulp-filter");
 (rev = require("gulp-rev")),
   (revReplace = require("gulp-rev-replace")),
@@ -55,30 +53,6 @@ gulp.task(
         })
       )
       .pipe(gulp.dest(paths.dist));
-  })
-);
-
-gulp.task(
-  "deletelanguagemenuitem",
-  (task.deletelanguagemenuitem = function() {
-    var german = gulp
-      .src(joinPath(paths.dist, "de/**/*.html"))
-      .pipe(
-        deleteLines({
-          filters: [/>DEU<\/a><\/li>/i]
-        })
-      )
-      .pipe(gulp.dest(joinPath(paths.dist, "de")));
-
-    var italian = gulp
-      .src(joinPath(paths.dist, "it/**/*.html"))
-      .pipe(
-        deleteLines({
-          filters: [/>ITA<\/a><\/li>/i]
-        })
-      )
-      .pipe(gulp.dest(joinPath(paths.dist, "it")));
-    return merge(german, italian);
   })
 );
 
@@ -167,7 +141,7 @@ gulp.task(
 
 gulp.task(
   "pages",
-  (task.pages = gulp.series("html", "deletelanguagemenuitem"))
+  (task.pages = gulp.series("html"))
 );
 
 gulp.task(
