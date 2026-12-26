@@ -280,23 +280,8 @@
 	}
 
 	.select-wrapper {
-		@include icon;
 		display: block;
 		position: relative;
-
-		&:before {
-			color: _palette(border);
-			content: '\f078';
-			display: block;
-			height: _size(element-height);
-			line-height: _size(element-height);
-			pointer-events: none;
-			position: absolute;
-			right: 0;
-			text-align: center;
-			top: 0;
-			width: _size(element-height);
-		}
 
 		select::-ms-expand {
 			display: none;
@@ -325,7 +310,6 @@
 		z-index: -1;
 
 		& + label {
-			@include icon;
 			color: _palette(fg);
 			cursor: pointer;
 			display: inline-block;
@@ -355,8 +339,6 @@
 			&:before {
 				background: _palette(accent1, bg);
 				border-color: _palette(accent1, bg);
-				color: _palette(accent2, fg-bold);
-				content: '\f00c';
 			}
 		}
 
@@ -532,59 +514,6 @@
 		}
 	}
 
-/* Icon */
-
-	.icon {
-		@include icon;
-		border-bottom: none;
-		position: relative;
-
-		> .label {
-			display: none;
-		}
-
-		&.major {
-			background: _palette(accent1, bg);
-			border-radius: 100%;
-			color: _palette(accent1, fg-bold);
-			cursor: default;
-			display: inline-block;
-			height: 5.5em;
-			line-height: 5.5em;
-			margin: 0 0 _size(element-margin) 0;
-			width: 5.5em;
-
-			&:before {
-				font-size: 2.5em;
-			}
-
-			&.accent1 {
-				background: _palette(accent1, bg);
-				color: _palette(accent1, fg-bold);
-			}
-
-			&.accent2 {
-				background: _palette(accent2, bg);
-				color: _palette(accent2, fg-bold);
-			}
-
-			&.accent3 {
-				background: _palette(accent3, bg);
-				color: _palette(accent3, fg-bold);
-			}
-
-			&.accent4 {
-				background: _palette(accent4, bg);
-				color: _palette(accent4, fg-bold);
-			}
-
-			&.accent5 {
-				background: _palette(accent5, bg);
-				color: _palette(accent5, fg-bold);
-			}
-		}
-	}
-
 /* Image */
 
 	.image {
@@ -651,29 +580,6 @@
 				&:first-child {
 					border-top: 0;
 					padding-top: 0;
-				}
-			}
-		}
-
-		&.icons {
-			cursor: default;
-			list-style: none;
-			padding-left: 0;
-
-			li {
-				display: inline-block;
-				padding: 0 1.25em 0 0;
-
-				&:last-child {
-					padding-right: 0;
-				}
-
-				.icon {
-					color: inherit;
-
-					&:before {
-						font-size: 1.75em;
-					}
 				}
 			}
 		}
@@ -878,14 +784,6 @@
 			background-color: darken(_palette(accent1, bg), 5);
 		}
 
-		&.icon {
-			padding-left: 1.35em;
-
-			&:before {
-				margin-right: 0.5em;
-			}
-		}
-
 		&.fit {
 			display: block;
 			margin: 0 0 (_size(element-margin) * 0.5) 0;
@@ -915,12 +813,6 @@
 
 			&:active {
 				background-color: _palette(border2-bg);
-			}
-
-			&.icon {
-				&:before {
-					color: _palette(fg-light);
-				}
 			}
 		}
 
@@ -1031,13 +923,6 @@
 						display: inline-block;
 						text-decoration: none;
 						border: 0;
-
-						&.icon {
-							&:before {
-								color: _palette(header, fg-light);
-								margin-right: 0.5em;
-							}
-						}
 					}
 
 					&:first-child {
@@ -1100,14 +985,6 @@
 			nav {
 				> ul {
 					> li {
-						a:not(.button) {
-							&.icon {
-								&:before {
-									color: rgba(255,255,255,0.75);
-								}
-							}
-						}
-
 						&.active {
 							a:not(.button) {
 								background-color: rgba(255,255,255,0.2);
@@ -1281,17 +1158,6 @@
 		background: _palette(accent3, bg);
 		padding: 4em 0 4em 0;
 		text-align: center;
-
-		.icons {
-			a {
-				@include vendor('transition', 'opacity #{_duration(transition)} ease-in-out');
-				opacity: 0.35;
-
-				&:hover {
-					opacity: 0.75;
-				}
-			}
-		}
 
 		.copyright {
 			color: #1f3d35;
@@ -1835,12 +1701,6 @@
 						> * {
 							width: 100%;
 							margin: 0 !important;
-
-							&.icon {
-								&:before {
-									margin-left: -2em;
-								}
-							}
 						}
 					}
 
